@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MPS blog author page mock-up</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Jost,Arial,sans-serif;background:#eef0f2;color:#1b1b1b}
+.wrap{display:flex;gap:48px;justify-content:center;align-items:flex-start;padding:40px 20px 60px;flex-wrap:wrap}
+.note{max-width:340px;padding-top:20px}
+.note small{display:inline-block;font-size:12px;letter-spacing:.12em;color:#082839;font-weight:600;margin-bottom:10px}
+.note h1{font-size:28px;font-weight:500;line-height:1.2;color:#082839;margin-bottom:14px}
+.note p{font-size:15px;line-height:1.55;color:#3d4a55;margin-bottom:12px}
+.note ol{padding-left:18px;font-size:14px;line-height:1.6;color:#3d4a55}
+.note .ph{display:inline-block;background:#fff4c2;border:1px dashed #c9a400;padding:6px 10px;font-size:13px;margin-top:8px;border-radius:6px}
+.phone{width:390px;background:#fff;border-radius:36px;box-shadow:0 20px 50px rgba(8,40,57,.18);overflow:hidden;border:10px solid #111;position:relative}
+.ann{background:#FF0070;color:#fff;font-size:11px;letter-spacing:.14em;text-align:center;padding:8px 14px;display:flex;justify-content:space-between;font-weight:500}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid #eee}
+.hdr .ic{display:flex;gap:14px}
+.hdr svg{width:22px;height:22px;stroke:#1b1b1b;fill:none;stroke-width:1.6}
+.hdr img{width:64px;height:64px}
+.crumb{font-size:12px;color:#8a8a8a;padding:12px 16px 0}
+.crumb b{color:#1b1b1b;font-weight:500}
+.hero{padding:18px 16px 22px;text-align:center;border-bottom:1px solid #f0f0f0}
+.av{width:104px;height:104px;border-radius:50%;margin:0 auto 12px;background:linear-gradient(135deg,#ffd3e6,#f7e7ef);display:flex;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 0 0 2px #FF0070}
+.av svg{width:54px;height:54px;fill:#e8a3c3}
+.eyeb{font-size:11px;letter-spacing:.16em;color:#FF0070;font-weight:600}
+.hero h2{font-size:24px;font-weight:500;margin:6px 0 4px}
+.role{font-size:13px;color:#6b6b6b;margin-bottom:12px}
+.bio{font-size:14px;line-height:1.6;color:#3a3a3a;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px}
+.chip{font-size:12px;border:1px solid #e3e3e3;border-radius:20px;padding:5px 11px;color:#333}
+.stats{display:flex;justify-content:center;gap:0;font-size:12px;color:#6b6b6b}
+.stats div{padding:0 14px;border-right:1px solid #e6e6e6}.stats div:last-child{border:0}
+.stats b{display:block;font-size:17px;color:#1b1b1b;font-weight:500}
+.soc{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.soc span{width:32px;height:32px;border-radius:50%;border:1px solid #e3e3e3;display:flex;align-items:center;justify-content:center;font-size:12px;color:#555}
+.sec{padding:22px 16px 6px}
+.sech{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.sech h3{font-size:18px;font-weight:500}
+.sech a{font-size:12px;color:#FF0070;text-decoration:underline}
+.tabs{display:flex;gap:8px;overflow:hidden;margin-bottom:16px}
+.tabs span{font-size:12px;padding:6px 12px;border-radius:20px;background:#f4f4f4;white-space:nowrap}
+.tabs span.on{background:#1b1b1b;color:#fff}
+.feat{margin-bottom:20px}
+.feat .img{height:210px;border-radius:4px;background:#f6f6f6 center/cover}
+.cat{font-size:10px;letter-spacing:.16em;color:#FF0070;font-weight:600;margin:10px 0 4px}
+.feat h4{font-size:18px;font-weight:500;line-height:1.3}
+.meta{font-size:12px;color:#8a8a8a;margin-top:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+.card .img{height:150px;border-radius:4px;background:#f6f6f6 center/cover;position:relative}
+.card .new{position:absolute;top:8px;left:8px;background:#FF0070;color:#fff;font-size:10px;padding:3px 7px;border-radius:3px;font-weight:500}
+.card h5{font-size:14px;font-weight:500;line-height:1.3}
+.more{display:block;text-align:center;border:1px solid #1b1b1b;padding:11px;font-size:13px;letter-spacing:.1em;margin:20px 0 6px;font-weight:500}
+.cta{margin:18px 16px;background:#fff0f6;border-radius:6px;padding:18px;text-align:center}
+.cta h4{font-size:17px;font-weight:500;margin-bottom:6px}
+.cta p{font-size:13px;color:#555;margin-bottom:12px;line-height:1.5}
+.btn{display:inline-block;background:#EB1E7E;color:#fff;font-size:13px;letter-spacing:.08em;padding:11px 20px;font-weight:500}
+.nl{background:#F8F8F8;padding:26px 18px;text-align:center;margin-top:10px}
+.nl small{font-size:11px;letter-spacing:.18em;color:#6b6b6b}
+.nl h4{font-size:20px;font-weight:500;margin:6px 0 8px}
+.nl p{font-size:13px;color:#555;line-height:1.55;margin-bottom:8px}
+.nl input{width:100%;border:1px solid #ddd;padding:12px;font-family:inherit;font-size:13px;margin:6px 0 10px;background:#fff}
+.nl .btn{width:100%}
+.ftr{padding:10px 16px 18px}
+.acc{border-bottom:1px solid #eee;padding:14px 0;display:flex;justify-content:space-between;font-size:13px;letter-spacing:.12em;font-weight:500}
+.feat2{text-align:center;padding:16px 0 6px;font-size:12px;color:#777}
+.feat2 div{display:flex;justify-content:space-around;margin-top:8px;font-weight:600;color:#444;letter-spacing:.04em}
+.copy{text-align:center;font-size:11px;color:#999;padding-top:10px}
+.tab{position:sticky;bottom:0;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;padding:8px 0 10px;font-size:10px;color:#555}
+.tab div{text-align:center}.tab svg{width:20px;height:20px;stroke:#333;fill:none;stroke-width:1.6;display:block;margin:0 auto 2px}
+.ph-tag{background:#fff4c2;border-radius:3px;padding:0 4px;font-size:10px;color:#7a6200;letter-spacing:.06em;vertical-align:middle;font-weight:500}
+</style></head><body>
+<div class="wrap">
+<div class="note">
+<small>BAHERI MEDIA SUGGESTION</small>
+<h1>Blog author page for Meera Plus Size</h1>
+<p>The redesign has no author page. Each post's writer tag should open one like this, built in the same design system as the agency's new screens.</p>
+<ol>
+<li>Writer tag on every post links here.</li>
+<li>Short bio, expertise and article count build trust in the advice.</li>
+<li>All posts by the author, filterable by topic.</li>
+<li>A shopping or styling prompt keeps readers moving to the store.</li>
+<li>Helps SEO: author signals (E-E-A-T) and Person schema.</li>
+</ol>
+<span class="ph">Names, bio and post titles are placeholders.</span>
+</div>
+
+<div class="phone">
+<div class="ann"><span>&lsaquo;</span>INDIA'S MOST LOVED PLUS SIZE BRAND<span>&rsaquo;</span></div>
+<div class="hdr">
+ <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+ <img src="img/logo.png" alt="Meera Plus Size logo">
+ <div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg></div>
+</div>
+<div class="crumb">Home / Blog / <b>Author</b></div>
+
+<div class="hero">
+ <div class="av"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z"/></svg></div>
+ <div class="eyeb">WRITTEN BY</div>
+ <h2>Author Name <span class="ph-tag">PLACEHOLDER</span></h2>
+ <div class="role">Stylist and Content Lead, Meera Creations</div>
+ <p class="bio">A two to three line bio goes here: who she is, how long she has worked on ethnic wear for plus size women, and what she writes about. Keep it warm and specific.</p>
+ <div class="chips"><span class="chip">Festive styling</span><span class="chip">Fabric care</span><span class="chip">Size and fit</span><span class="chip">Wedding looks</span></div>
+ <div class="stats"><div><b>24</b>Articles</div><div><b>6 yrs</b>Styling</div><div><b>Jaipur</b>Based in</div></div>
+ <div class="soc"><span>IG</span><span>in</span><span>@</span></div>
+</div>
+
+<div class="sec">
+ <div class="sech"><h3>Articles by Author Name</h3><a>View all</a></div>
+ <div class="tabs"><span class="on">All</span><span>Styling</span><span>Fabric</span><span>Fit guides</span><span>Festive</span></div>
+ <div class="feat">
+  <div class="img" style="background-image:url(img/p5.jpg)"></div>
+  <div class="cat">WEDDING EDIT</div>
+  <h4>How to pick a lehenga set for every wedding function <span class="ph-tag">PLACEHOLDER</span></h4>
+  <div class="meta">12 Dec 2026 &middot; 6 min read</div>
+ </div>
+ <div class="grid">
+  <div class="card"><div class="img" style="background-image:url(img/p1.jpg)"><span class="new">NEW</span></div><div class="cat">STYLING</div><h5>Haldi outfit ideas that feel easy all day</h5><div class="meta">5 min read</div></div>
+  <div class="card"><div class="img" style="background-image:url(img/p2.jpg)"></div><div class="cat">FESTIVE</div><h5>Mehendi looks in colours that photograph well</h5><div class="meta">4 min read</div></div>
+  <div class="card"><div class="img" style="background-image:url(img/p3.jpg)"></div><div class="cat">FIT GUIDE</div><h5>Anarkali or suit set: what suits your shape</h5><div class="meta">7 min read</div></div>
+  <div class="card"><div class="img" style="background-image:url(img/p4.jpg)"></div><div class="cat">FABRIC</div><h5>Caring for silk and chanderi at home</h5><div class="meta">5 min read</div></div>
+ </div>
+ <a class="more">LOAD MORE ARTICLES</a>
+</div>
+
+<div class="cta"><h4>Need help choosing?</h4><p>Book a free video call with our stylists and shop the looks from these articles.</p><span class="btn">BOOK A VIDEO CALL</span></div>
+
+<div class="nl">
+ <small>STAY UPDATED</small>
+ <h4>Khamma Ghani 🙏</h4>
+ <p>We will keep you updated with whatever is happening at Meera Creations: Upcoming Offers, New Arrivals, Personal Recommendations &amp; much more.</p>
+ <p>Enter your Email Address below 👇</p>
+ <input placeholder="Enter your email address"><span class="btn">SUBSCRIBE</span>
+</div>
+
+<div class="ftr">
+ <div class="acc"><span>CATEGORIES</span><span>+</span></div>
+ <div class="acc"><span>COLLECTIONS</span><span>+</span></div>
+ <div class="acc"><span>HELP AND SUPPORT</span><span>+</span></div>
+ <div class="acc"><span>ABOUT MEERA CREATIONS</span><span>+</span></div>
+ <div class="feat2">As featured in<div><span>ELLE</span><span>Dainik Bhaskar</span><span>POPxo</span><span>LBB</span></div></div>
+ <div class="copy">&copy; Meera Creations, Jaipur</div>
+</div>
+
+<div class="tab">
+ <div><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/></svg>Home</div>
+ <div><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg>Categories</div>
+ <div><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg>Wishlist</div>
+ <div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Account</div>
+ <div><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>Bag</div>
+</div>
+</div>
+</div>
+</body></html>
